@@ -1,0 +1,6 @@
+{
+  "name": "Undangan Pernikahan Kael & Dewinda",
+  "description": "Undangan pernikahan digital premium untuk Kael & Dewinda dengan tema Earth Tone premium, ornamen kupu-kupu dan bunga vintage, musik latar, hitung mundur real-time, dan RSVP interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

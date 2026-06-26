@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", sans-serif;
+  --font-cursive: "Great Vibes", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-earth-dark: #4A3525;
+  --color-earth-mocha: #6E5542;
+  --color-earth-latte: #AA917C;
+  --color-earth-beige: #FDFBF7;
+  --color-earth-cream: #F5EFEB;
+  --color-earth-gold: #C5A869;
+  --color-earth-gold-light: #F5E5C9;
+}
+
+@layer utilities {
+  /* Scroll Animation Classes */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Custom pattern fallback */
+  .pattern-lace {
+    background-color: var(--color-earth-beige);
+    background-image: radial-gradient(var(--color-earth-cream) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom falling petal background and keyframe animations */
+@keyframes fall {
+  0% {
+    transform: translateY(-10%) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(50px);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: -20px;
+  background: white;
+  border-radius: 12% 87% 30% 80% / 10% 80% 20% 90%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.6;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  animation: fall linear infinite;
+  transform-origin: left top;
+}
+
+/* Specific leaf variant */
+.leaf-green {
+  background: #eae2db !important;
+  border-radius: 50% 0 50% 0 !important;
+  border: 1px solid rgba(74, 53, 37, 0.1);
+}
+
+/* Vinyl rotation animation */
+@keyframes spin-vinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-vinyl {
+  animation: spin-vinyl 4s linear infinite;
+}
+
+/* Butterfly wings flapping */
+@keyframes flap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.2) skewY(-5deg);
+  }
+}
+
+.butterfly-wing {
+  animation: flap 0.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Base resets & styling support */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-earth-dark);
+}
+
+body {
+  color: #333333;
+}
